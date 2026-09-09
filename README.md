@@ -80,12 +80,12 @@ churn = 0
 
 
 The resulting target distribution in the original dataset was:
-
+```
 | Churn Status | Customers |
 |  | : |
 | NonChurn    |    89,110 |
 | Churn        |    10,889 |
-
+```
 After defining the target, month9 features are removed so that the model uses earlier customer behavior to predict churn rather than using the information that directly defines the target.
 
 
@@ -97,8 +97,7 @@ The project focuses on customers who generate relatively high revenue for the te
 A new feature was created:
 
 python
-avg_rech_amt_6_7 =
-(total_rech_amt_6 + total_rech_amt_7) / 2
+avg_rech_amt_6_7 =(total_rech_amt_6 + total_rech_amt_7) / 2
 
 
 Customers at or above the 70th percentile of this average recharge amount were selected as highvalue customers.
@@ -210,16 +209,19 @@ This indicates strong ability to distinguish between customers predicted to chur
 Using the 0.30 probability threshold:
 
 text
+```
 [[5257  173]
  [ 215  358]]
+```
 
 
 This corresponds to:
-
+```
 |                      | Predicted NonChurn | Predicted Churn |
 |  | : | : |
 | Actual NonChurn |               5,257 |             173 |
 | Actual Churn     |                 215 |             358 |
+```
 
 The model successfully identified a substantial portion of the churn cases while keeping false positives relatively limited.
 
@@ -228,7 +230,7 @@ The model successfully identified a substantial portion of the churn cases while
  🔑 Top Feature Importances
 
 The Random Forest model identified the following features as the most important:
-
+```
 | Rank | Feature              | Importance |
 | : |  | : |
 |    1 | total_og_mou_8     |     0.0621 |
@@ -241,6 +243,7 @@ The Random Forest model identified the following features as the most important:
 |    8 | roam_og_mou_8      |     0.0345 |
 |    9 | roam_ic_mou_8      |     0.0298 |
 |   10 | loc_og_t2m_mou_8   |     0.0239 |
+```
 
 These features primarily represent customer calling activity, revenue, recharge behavior, and roaming usage during the later observation period.
 
@@ -263,7 +266,7 @@ A churn prediction model can help a telecom company focus retention efforts on c
 
 
  🗂️ Project Structure
-
+```
    text
 TelecomChurnPrediction/
 │
@@ -277,17 +280,17 @@ TelecomChurnPrediction/
 ├── features.pkl
 │
 └── README.md
-
+```
 
  Model Files
-
+```
 | File              | Purpose                           |
 |  |  |
 | churn_model.pkl | Saved trained Random Forest model |
 | imputer.pkl     | Saved medianvalue imputer        |
 | scaler.pkl      | Saved feature scaler              |
 | features.pkl    | Saved list of model features      |
-
+```
 These artifacts allow the preprocessing and trained model to be reused for future predictions.
 
 
@@ -306,7 +309,7 @@ These artifacts allow the preprocessing and trained model to be reused for futur
 
 
  🔄 Machine Learning Workflow
-
+```
 text
 Raw Telecom Data
        ↓
@@ -339,7 +342,7 @@ Threshold Optimization
 Model Evaluation
        ↓
 Feature Importance Analysis
-
+```
 
 
 
@@ -374,7 +377,7 @@ The project uses the publicly available Telecom Churn Data Set for the South Asi
 
 
  👩‍💻 Project Type
-
+```
 Machine Learning | Classification | Customer Churn Prediction | Telecom Analytics
-
+```
 This project demonstrates an endtoend machine learning workflow, from raw telecom data preprocessing to model training, evaluation, interpretation, and saving reusable model artifacts.
